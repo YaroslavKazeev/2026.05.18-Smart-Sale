@@ -1,6 +1,17 @@
 def deleteProducts(ids, m):
-    # Write your code here
-    pass
+    from collections import Counter
+    counts = Counter(ids)
+    sorted_counts = sorted(counts.values())
+    
+    distinct_ids = len(sorted_counts)
+    for count in sorted_counts:
+        if m >= count:
+            m -= count
+            distinct_ids -= 1
+        else:
+            break
+            
+    return distinct_ids
 
 
 EXAMPLE_TEST_CASES = [
