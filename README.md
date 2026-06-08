@@ -11,7 +11,7 @@ removing the allowed number of items.
 The bag contains n = 6 items with ids = [1,1,1,2,2,3], and m = 2 items can be removed.
 If two items of type 1 are removed, all three types remain.
 It is better to remove either two items of type 2 or one item of type 3.
-Either choice leaves two types: ids = [1,1,1,3] or ids = [1,1,1,2,2]. Return 2.
+Either choice leaves two types: ids = [1,1,1,3] or ids = [1,1,1,2]. Return 2.
 
 ## Example 2
 
