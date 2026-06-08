@@ -1,6 +1,25 @@
 def deleteProducts(ids, m):
     # Write your code here
-    pass
+    freqDict = {}
+    for id in ids:
+        if id in freqDict:
+            freqDict[id] += 1
+        else:
+            freqDict[id] = 1
+
+    freqArr = freqDict.items()
+    sortedFreqDict = sorted(freqArr, key=lambda item: item[1])
+
+    residualArr = sortedFreqDict[:]
+    residual = m
+    for item in sortedFreqDict:
+        residual -= item[1]
+        if residual >= 0:
+            residualArr.remove(item)
+        else:
+            break
+
+    return len(residualArr)
 
 
 EXAMPLE_TEST_CASES = [
@@ -66,5 +85,5 @@ EXAMPLE_TEST_CASES = [
         "m": 100,
         "expected": 0,
         "description": "m larger than total items",
-    }
+    },
 ]
